@@ -1,0 +1,48 @@
+# ============================================================
+# .github/workflows/daily.yml
+# YouTube AI Monitoring Agent — Daily Automation Workflow
+# ============================================================
+# Runs every day at 6:00 AM IST (= 00:30 UTC)
+# Can also be triggered manually from GitHub Actions tab
+# ============================================================
+
+name: YouTube AI Daily Digest
+
+on:
+  # ── Scheduled trigger: Every day at 6:00 AM IST (00:30 UTC) ──
+  schedule:
+    - cron: "30 0 * * *"
+
+  # ── Manual trigger: Run anytime from GitHub Actions tab ──
+  workflow_dispatch:
+
+jobs:
+  run-agent:
+    name: Fetch & Email Top AI Videos
+    runs-on: ubuntu-latest
+
+    steps:
+      # ── Step 1: Checkout the repository code ──
+      - name: 📥 Checkout Repository
+        uses: actions/checkout@v4
+
+      # ── Step 2: Setup Node.js v18 ──
+      - name: ⚙️ Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "18"
+          cache: "npm"
+
+      # ── Step 3: Install dependencies ──
+      - name: 📦 Install Dependencies
+        run: npm install
+
+      # ── Step 4: Run the YouTube AI Agent ──
+      # GitHub Secrets are injected here as environment variables
+      - name: 🤖 Run YouTube AI Agent
+        run: node index.js
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_PASS: ${{ secrets.GMAIL_PASS }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}

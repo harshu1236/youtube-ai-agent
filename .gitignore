@@ -1,0 +1,17 @@
+# ============================================
+# Git Ignore Rules - YouTube AI Monitoring Agent
+# ============================================
+
+# --- Environment Variables (NEVER commit secrets!) ---
+.env
+
+# --- Node.js Dependencies ---
+node_modules/
+
+# --- OS & Editor Junk ---
+.DS_Store
+Thumbs.db
+*.log
+
+# --- Optional: npm debug logs ---
+npm-debug.log*
