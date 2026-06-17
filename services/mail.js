@@ -27,6 +27,18 @@ function formatDate(isoString) {
 }
 
 // ------------------------------------------------------------
+// Helper: Parse ISO 8601 duration → "1h 23m" display
+// ------------------------------------------------------------
+function formatDurationDisplay(iso) {
+  if (!iso) return null;
+  const match = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+  if (!match) return null;
+  const h = match[1] ? `${match[1]}h ` : "";
+  const m = match[2] ? `${match[2]}m` : "";
+  return `${h}${m}`.trim() || null;
+}
+
+// ------------------------------------------------------------
 // Generate the full HTML email body
 // ------------------------------------------------------------
 function generateHTML(videos) {
@@ -109,7 +121,7 @@ function generateHTML(videos) {
                 <table cellpadding="0" cellspacing="0" border="0">
                   <tr>
                     <!-- View Count -->
-                    <td style="padding-right: 14px;">
+                    <td style="padding-right: 8px; padding-bottom: 6px;">
                       <span style="
                         background: #1e1b4b;
                         color: #7c3aed;
@@ -121,8 +133,22 @@ function generateHTML(videos) {
                         border: 1px solid #3730a3;
                       ">👁️ ${formatViews(video.viewCount)} views</span>
                     </td>
+                    <!-- Duration -->
+                    ${video.duration ? `
+                    <td style="padding-right: 8px; padding-bottom: 6px;">
+                      <span style="
+                        background: #052e16;
+                        color: #4ade80;
+                        font-family: Arial, sans-serif;
+                        font-size: 12px;
+                        font-weight: 600;
+                        padding: 4px 10px;
+                        border-radius: 20px;
+                        border: 1px solid #166534;
+                      ">⏱️ ${formatDurationDisplay(video.duration)}</span>
+                    </td>` : ""}
                     <!-- Upload Date -->
-                    <td>
+                    <td style="padding-bottom: 6px;">
                       <span style="
                         background: #0f172a;
                         color: #64748b;
@@ -132,6 +158,20 @@ function generateHTML(videos) {
                         border-radius: 20px;
                         border: 1px solid #1e293b;
                       ">📅 ${formatDate(video.publishedAt)}</span>
+                    </td>
+                  </tr>
+                  <!-- India Badge -->
+                  <tr>
+                    <td colspan="3" style="padding-top: 2px;">
+                      <span style="
+                        background: #1c1917;
+                        color: #f97316;
+                        font-family: Arial, sans-serif;
+                        font-size: 11px;
+                        padding: 3px 8px;
+                        border-radius: 20px;
+                        border: 1px solid #431407;
+                      ">🇮🇳 India · AI Score: ${video.relevanceScore || ""}</span>
                     </td>
                   </tr>
                 </table>
